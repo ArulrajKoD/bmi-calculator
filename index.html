@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator</title>
+    <link rel="stylesheet" href="assets/css/indexstyles.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition-duration: 0.1s;
+        }
+
+        body {
+            background-color: antiquewhite;
+        }
+
+        section {
+            display: grid;
+            grid-template-columns: 90%;
+            place-content: center;
+            height: 100vh;
+        }
+
+        div {
+            margin-top: 50px;
+            margin-bottom: 50px;
+            background-color: white;
+            height: 300px;
+            border-radius: 20px;
+            box-shadow: 1px 1px 15px black;
+            display: grid;
+            place-content: center;
+            gap: 20px;
+            text-align: center;
+        }
+
+        div h1 {
+            color: rgb(0, 140, 255);
+        }
+
+        div p {
+            font-size: 17px;
+            width: 330px;
+        }
+
+        div button {
+            width: 150px;
+            height: 50px;
+            border-radius: 5px;
+            border: none;
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            background-color: rgb(255, 0, 106);
+            margin: auto;
+            cursor: pointer;
+            box-shadow: 1px 1px 15px black;
+        }
+
+        div button:hover {
+
+            color: black;
+            background-color: yellowgreen;
+            box-shadow: 0 0 0;
+        }
+
+        button+p {
+            font-weight: bold;
+            background-color: goldenrod;
+            height: 40px;
+            display: grid;
+            place-content: center;
+            width: 200px;
+            margin: auto;
+        }
+
+        @media (min-width: 768px) {
+            section{
+                display: grid;
+                grid-template-columns: 500px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <main>
+        <section>
+            <div>
+                <h1>BMI Calculator</h1>
+                <p>Click the button below to calculate your BMI:</p>
+                <button onclick="bmibtn()" id="btn">Calculate BMI</button>
+                <p id="result"></p>
+            </div>
+        </section>
+    </main>
+
+
+    <script>
+
+        function bmibtn() {
+            let weight = prompt("Enter your weight in kg:");
+            let heightcm = prompt("Enter your height in cm") / 100;
+
+            let bmi = weight / (heightcm * heightcm);
+
+            document.getElementById("result").innerText = (`Your BMI is: ${bmi.toFixed(2)}`);
+
+        }
+
+    </script>
+</body>
+
+</html>
